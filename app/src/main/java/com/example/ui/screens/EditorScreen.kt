@@ -447,35 +447,10 @@ fun EditorScreen(
                             .padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = "Typography & Wrapping",
-                                style = MaterialTheme.typography.titleMedium
-                            )
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                AlignToggleButton(
-                                    selected = draft.isBold,
-                                    icon = Icons.Filled.FormatBold,
-                                    contentDescription = "Bold text",
-                                    testTag = "style_bold_button",
-                                    onClick = { onBoldChange(!draft.isBold) }
-                                )
-                                AlignToggleButton(
-                                    selected = draft.isItalic,
-                                    icon = Icons.Filled.FormatItalic,
-                                    contentDescription = "Italicize text",
-                                    testTag = "style_italic_button",
-                                    onClick = { onItalicChange(!draft.isItalic) }
-                                )
-                            }
-                        }
+                        Text(
+                            text = "Typography & Wrapping",
+                            style = MaterialTheme.typography.titleMedium
+                        )
 
                         // Font Picker Chips
                         Row(
@@ -543,6 +518,37 @@ fun EditorScreen(
                                 valueRange = 10f..42f,
                                 modifier = Modifier.testTag("font_size_slider")
                             )
+                        }
+
+                        // Bold & Italic Style Row
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "Text Style",
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                AlignToggleButton(
+                                    selected = draft.isBold,
+                                    icon = Icons.Filled.FormatBold,
+                                    contentDescription = "Bold text",
+                                    testTag = "style_bold_button",
+                                    onClick = { onBoldChange(!draft.isBold) }
+                                )
+                                AlignToggleButton(
+                                    selected = draft.isItalic,
+                                    icon = Icons.Filled.FormatItalic,
+                                    contentDescription = "Italicize text",
+                                    testTag = "style_italic_button",
+                                    onClick = { onItalicChange(!draft.isItalic) }
+                                )
+                            }
                         }
 
                         // Word Wrap Switch

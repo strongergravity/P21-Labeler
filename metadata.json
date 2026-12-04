@@ -1,0 +1,6 @@
+{
+  "name": "P21 Labeler",
+  "description": "Open-source MIT-licensed Android app for designing and printing 14x40mm labels to the Nelko P21 Bluetooth thermal label printer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
